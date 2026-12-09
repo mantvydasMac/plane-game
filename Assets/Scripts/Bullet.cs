@@ -10,19 +10,11 @@ public class Bullet : MonoBehaviour
 {
     public float damage = 2f;
 
-    private float speed = 0;
-
     private float maxLifetime = 2f;
     private float lifetime = 0f;
 
-    public void SetSpeed(float s)
-    {
-        speed = s;
-    }
-
     void FixedUpdate()
     {
-        transform.position += transform.forward * speed;
 
         lifetime += Time.fixedDeltaTime;
         if(lifetime > maxLifetime)

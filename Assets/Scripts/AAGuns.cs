@@ -17,7 +17,7 @@ public class AAGuns : MonoBehaviour
 
     private System.Random random;
 
-    public float bulletSpeed = 3f;
+    public float bulletSpeed = 100f;
     public int bulletSpread = 2;
 
     public float shootingDistance = 200f;
@@ -50,7 +50,7 @@ public class AAGuns : MonoBehaviour
                     barrel.transform.rotation.eulerAngles.y + random.Next(-bulletSpread, bulletSpread),
                     barrel.transform.rotation.eulerAngles.z + random.Next(-bulletSpread, bulletSpread)
                 );
-                bulletLeft.GetComponent<Bullet>().SetSpeed(bulletSpeed);
+                bulletLeft.GetComponent<Rigidbody>().linearVelocity = bullet.transform.forward * bulletSpeed;
 
                 // Shoot right
                 GameObject bulletRight = Instantiate(bullet);
@@ -60,7 +60,7 @@ public class AAGuns : MonoBehaviour
                     barrel.transform.rotation.eulerAngles.y + random.Next(-bulletSpread, bulletSpread),
                     barrel.transform.rotation.eulerAngles.z + random.Next(-bulletSpread, bulletSpread)
                 );
-                bulletRight.GetComponent<Bullet>().SetSpeed(bulletSpeed);
+                bulletRight.GetComponent<Rigidbody>().linearVelocity = bullet.transform.forward * bulletSpeed;
 
                 time = 0;
             }
